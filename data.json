@@ -1,5 +1,5 @@
 {
-  "atualizado": "2026-11-30T19:10:00-03:00",
+  "atualizado": "2026-11-30T19:12:00-03:00",
   "checkins": [
     {
       "data": "2026-11-30",
@@ -22,7 +22,11 @@
       "data": "2026-12-02",
       "nomes": [
         "Victor",
-        "Milena"
+        "Milena",
+        {
+          "nome": "Paulo",
+          "via": "Booking"
+        }
       ]
     },
     {
@@ -53,7 +57,11 @@
       "data": "2026-12-08",
       "nomes": [
         "Ana",
-        "Isa"
+        "Isa",
+        {
+          "nome": "Victor",
+          "via": "Booking"
+        }
       ]
     }
   ],
@@ -70,7 +78,7 @@
       "tipo": "cancelamento",
       "via": "Airbnb",
       "texto": "Cancelamento: Lohrayne (qua 2/12)",
-      "quando": "hoje"
+      "quando": ""
     }
   ]
 }
