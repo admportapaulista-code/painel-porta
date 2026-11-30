@@ -30,7 +30,7 @@ h2 span{color:#e8585a}
 .day small{display:block;font-size:14px;font-weight:600;opacity:.85;margin-bottom:4px;text-transform:uppercase;letter-spacing:.4px}
 .day .n{font-size:30px;font-weight:700;line-height:1.05}
 .day .names{font-size:17px;margin-top:6px;line-height:1.35}
-.day.empty .n{font-size:20px;font-weight:600;opacity:.8}
+.day .bill{margin-top:8px;font-size:14px;font-weight:700;border-top:1px solid rgba(255,255,255,.25);padding-top:6px}.day.empty .n{font-size:20px;font-weight:600;opacity:.8}
 h3{font-size:19px;font-weight:700;margin:0 0 4px}
 .bottom{-webkit-flex:1;flex:1;display:-webkit-flex;display:flex;margin:0 -10px;overflow:hidden}
 .col{-webkit-flex:1;flex:1;padding:0 10px;overflow:hidden;min-width:0}
@@ -99,9 +99,11 @@ h3{font-size:19px;font-weight:700;margin:0 0 4px}
   function parse(s){var p=s.split('-');return new Date(+p[0],+p[1]-1,+p[2]);}
   function find(day){for(var i=0;i<data.checkins.length;i++){if(data.checkins[i].data===day)return data.checkins[i].nomes||[];}return [];}
   function count(n){return n===1?'1 check-in':n+' check-ins';}
-  function dayHtml(label,names,hl){
-    if(!names.length)return '<div class="day empty'+(hl?' hl':'')+'"><small>'+label+'</small><div class="n">Sem check-in</div></div>';
-    return '<div class="day'+(hl?' hl':'')+'"><small>'+label+'</small><div class="n">'+count(names.length)+'</div><div class="names">'+names.map(nm).join(', ')+'</div></div>';
+  function billsOn(d){var o=[];(fixos.fixos||[]).forEach(function(f){if(+f.dia===d.getDate())o.push(String(f.texto).replace(/^Pagar\s+/i,''));});return o;}
+  function dayHtml(label,names,hl,d){
+    var b=billsOn(d),bh=b.length?'<div class="bill">Pagar: '+b.map(esc).join(', ')+'</div>':'';
+    if(!names.length)return '<div class="day empty'+(hl?' hl':'')+'"><small>'+label+'</small><div class="n">Sem check-in</div>'+bh+'</div>';
+    return '<div class="day'+(hl?' hl':'')+'"><small>'+label+'</small><div class="n">'+count(names.length)+'</div><div class="names">'+names.map(nm).join(', ')+'</div>'+bh+'</div>';
   }
   function nm(n){if(typeof n==='string')return esc(n);if(n.via==='Booking')return '<span class="bk">(B) '+esc(n.nome||'')+'</span>';return esc(n.nome||'');}
   function render(){
@@ -112,7 +114,7 @@ h3{font-size:19px;font-weight:700;margin:0 0 4px}
     for(var i=0;i<3;i++){
       var d=plus(now,i);
       var label=i===0?'Hoje':i===1?'Amanhã':CURTO[d.getDay()]+' '+d.getDate()+'/'+(d.getMonth()+1);
-      html+=dayHtml(label,find(iso(d)),i===1);
+      html+=dayHtml(label,find(iso(d)),i===1,d);
     }
     $('days').innerHTML=html;
     var melh=(mel.melhorias||[]).map(function(m){var t=m.tipo||'Melhoria';return {texto:m.texto,quando:m.onde?(t+' · '+m.onde):t,mel:true};});
@@ -150,7 +152,7 @@ h3{font-size:19px;font-weight:700;margin:0 0 4px}
       var due=new Date(today.getFullYear(),today.getMonth(),d);
       if(due<today)due=new Date(today.getFullYear(),today.getMonth()+1,d);
       var diff=Math.round((due-today)/86400000);
-      if(diff<=lim)out.push({texto:f.texto,quando:diff===0?'hoje · dia '+d:diff===1?'amanhã · dia '+d:'em '+diff+' dias · dia '+d,diff:diff});
+      if(diff<=lim)out.push({texto:f.texto,quando:diff===0?'hoje · dia '+d:diff===1?'amanhã · dia '+d:'dia '+d+' · em '+diff+' dias',diff:diff});
     });
     out.sort(function(a,b){return a.diff-b.diff;});return out;
   }
