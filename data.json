@@ -1,5 +1,5 @@
 {
-  "atualizado": "2026-11-30T19:12:00-03:00",
+  "atualizado": "2026-11-30T19:16:00-03:00",
   "checkins": [
     {
       "data": "2026-11-30",
@@ -25,7 +25,8 @@
         "Milena",
         {
           "nome": "Paulo",
-          "via": "Booking"
+          "via": "Booking",
+          "saida": "2026-12-06"
         }
       ]
     },
@@ -60,7 +61,118 @@
         "Isa",
         {
           "nome": "Victor",
-          "via": "Booking"
+          "via": "Booking",
+          "saida": "2026-12-10"
+        }
+      ]
+    },
+    {
+      "data": "2026-12-26",
+      "nomes": [
+        {
+          "nome": "João",
+          "via": "Booking",
+          "saida": "2026-12-29"
+        }
+      ]
+    },
+    {
+      "data": "2026-12-29",
+      "nomes": [
+        {
+          "nome": "Caroline",
+          "via": "Booking",
+          "saida": "2026-12-31"
+        }
+      ]
+    },
+    {
+      "data": "2026-12-30",
+      "nomes": [
+        {
+          "nome": "Hélio",
+          "via": "Booking",
+          "saida": "2027-01-03"
+        }
+      ]
+    },
+    {
+      "data": "2027-01-06",
+      "nomes": [
+        {
+          "nome": "Thalita",
+          "via": "Booking",
+          "saida": "2027-01-12"
+        }
+      ]
+    },
+    {
+      "data": "2027-01-07",
+      "nomes": [
+        {
+          "nome": "Lourdes",
+          "via": "Booking",
+          "saida": "2027-01-10"
+        }
+      ]
+    },
+    {
+      "data": "2027-01-18",
+      "nomes": [
+        {
+          "nome": "Bruno",
+          "via": "Booking",
+          "saida": "2027-01-22"
+        }
+      ]
+    },
+    {
+      "data": "2027-01-19",
+      "nomes": [
+        {
+          "nome": "Márcia",
+          "via": "Booking",
+          "saida": "2027-01-20"
+        }
+      ]
+    },
+    {
+      "data": "2027-01-20",
+      "nomes": [
+        {
+          "nome": "Claryana",
+          "via": "Booking",
+          "saida": "2027-01-24"
+        }
+      ]
+    },
+    {
+      "data": "2027-03-11",
+      "nomes": [
+        {
+          "nome": "Daniela",
+          "via": "Booking",
+          "saida": "2027-03-13"
+        }
+      ]
+    },
+    {
+      "data": "2027-03-14",
+      "nomes": [
+        {
+          "nome": "Ana Luísa",
+          "via": "Booking",
+          "saida": "2027-03-17"
+        }
+      ]
+    },
+    {
+      "data": "2027-03-19",
+      "nomes": [
+        {
+          "nome": "Josué",
+          "via": "Booking",
+          "saida": "2027-03-22"
         }
       ]
     }
