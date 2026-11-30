@@ -8,38 +8,42 @@
 <meta name="apple-mobile-web-app-title" content="Porta Paulista">
 <title>Painel Porta Paulista</title>
 <style>
-/* Feito para o Safari do iPad mini 4 (iOS 15): sem recursos novos de CSS/JS. */
-html,body{margin:0;height:100%;background:#16131c;color:#f4efe8;font-family:-apple-system,"Helvetica Neue",Arial,sans-serif;overflow:hidden;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+/* Feito para o Safari do iPad mini 4 (iOS 15): sem recursos novos de CSS/JS.
+   Cores da Porta Paulista: azul-marinho da marca, coral do "Paulista", branco. */
+html,body{margin:0;height:100%;background:#16224a;color:#ffffff;font-family:-apple-system,"Helvetica Neue",Arial,sans-serif;overflow:hidden;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
 *{box-sizing:border-box}
 #app{display:-webkit-flex;display:flex;height:100vh}
-#left{position:relative;-webkit-flex:0 0 46%;flex:0 0 46%;overflow:hidden;background:#211b2b}
+#left{position:relative;-webkit-flex:0 0 44%;flex:0 0 44%;overflow:hidden;background:#1d2b57}
 #left .bg{position:absolute;top:0;left:0;width:100%;height:100%;background-size:cover;background-position:center;opacity:0;-webkit-transition:opacity 2s;transition:opacity 2s}
 #left .bg.on{opacity:1}
 #scene{position:absolute;top:0;left:0;width:100%;height:100%}
-#shade{position:absolute;left:0;right:0;bottom:0;height:60%;background:-webkit-linear-gradient(top,rgba(22,19,28,0),rgba(22,19,28,.85));background:linear-gradient(to bottom,rgba(22,19,28,0),rgba(22,19,28,.85))}
+#shade{position:absolute;left:0;right:0;bottom:0;height:60%;background:-webkit-linear-gradient(top,rgba(22,34,74,0),rgba(22,34,74,.9));background:linear-gradient(to bottom,rgba(22,34,74,0),rgba(22,34,74,.9))}
 #time{position:absolute;left:36px;bottom:92px;font-size:120px;font-weight:200;letter-spacing:-4px;line-height:1}
-#date{position:absolute;left:40px;bottom:50px;font-size:24px;color:#e3d9ee;text-transform:lowercase}
+#date{position:absolute;left:40px;bottom:50px;font-size:24px;color:#dfe5f5;text-transform:lowercase}
 #date b{font-weight:600;color:#fff}
-#right{-webkit-flex:1;flex:1;display:-webkit-flex;display:flex;-webkit-flex-direction:column;flex-direction:column;padding:34px 36px 22px}
-.brand{font-size:15px;font-weight:600;color:#b7aec3;letter-spacing:.5px;margin-bottom:18px}
-.card{border-radius:22px;padding:20px 24px;margin-bottom:16px;background:#26222f}
-.card.hl{background:#ffb38a;color:#2a1a12}
-.card small{display:block;font-size:15px;font-weight:600;opacity:.75;margin-bottom:6px}
-.card .n{font-size:40px;font-weight:700;line-height:1.05}
-.card .names{font-size:22px;margin-top:6px;line-height:1.3}
-.card.empty .n{font-size:26px;font-weight:600}
-#next{-webkit-flex:1;flex:1;overflow:hidden}
-#next h3{font-size:15px;color:#b7aec3;margin:8px 0 6px;font-weight:600}
-.row{display:-webkit-flex;display:flex;padding:9px 0;border-bottom:1px solid #3a3446;font-size:19px}
-.row .d{width:110px;-webkit-flex:none;flex:none;color:#b7aec3;white-space:nowrap}
+#right{-webkit-flex:1;flex:1;display:-webkit-flex;display:flex;-webkit-flex-direction:column;flex-direction:column;padding:28px 32px 18px}
+h2{font-size:30px;font-weight:700;margin:0 0 14px;color:#fff}
+h2 span{color:#e8585a}
+.days{display:-webkit-flex;display:flex;margin:0 -6px 18px}
+.day{-webkit-flex:1;flex:1;margin:0 6px;border-radius:18px;padding:14px 16px;background:#22336a;min-height:150px}
+.day.hl{background:#e8585a}
+.day small{display:block;font-size:14px;font-weight:600;opacity:.85;margin-bottom:4px;text-transform:uppercase;letter-spacing:.4px}
+.day .n{font-size:30px;font-weight:700;line-height:1.05}
+.day .names{font-size:17px;margin-top:6px;line-height:1.35}
+.day.empty .n{font-size:20px;font-weight:600;opacity:.8}
+h3{font-size:22px;font-weight:700;margin:0 0 6px}
+#rem{-webkit-flex:1;flex:1;overflow:hidden}
+.row{display:-webkit-flex;display:flex;-webkit-align-items:baseline;align-items:baseline;padding:9px 0;border-bottom:1px solid #2c3d77;font-size:19px}
+.row .dot{width:10px;height:10px;border-radius:5px;background:#e8585a;margin-right:12px;-webkit-flex:none;flex:none;position:relative;top:-2px}
 .row .c{-webkit-flex:1;flex:1}
-.row .c b{font-weight:600}
-#foot{font-size:13px;color:#8d849a;padding-top:8px}
+.row .w{color:#b9c3e0;font-size:15px;margin-left:10px;white-space:nowrap}
+.muted{color:#8f9bc4}
+#foot{font-size:13px;color:#8f9bc4;padding-top:8px}
 #dim{position:fixed;top:0;left:0;right:0;bottom:0;background:#000;opacity:0;pointer-events:none;-webkit-transition:opacity 3s;transition:opacity 3s}
 #dim.on{opacity:.6}
 @media (orientation:portrait){
  #app{-webkit-flex-direction:column;flex-direction:column}
- #left{-webkit-flex:0 0 40%;flex:0 0 40%}
+ #left{-webkit-flex:0 0 36%;flex:0 0 36%}
  #time{font-size:96px;bottom:70px}
  #date{bottom:32px}
 }
@@ -50,24 +54,24 @@ html,body{margin:0;height:100%;background:#16131c;color:#f4efe8;font-family:-app
   <div id="left">
     <svg id="scene" viewBox="0 0 800 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
       <defs>
-        <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2d2340"/><stop offset=".55" stop-color="#b8687a"/><stop offset="1" stop-color="#ffb38a"/></linearGradient>
+        <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#16224a"/><stop offset=".55" stop-color="#3a4f8f"/><stop offset="1" stop-color="#e8585a"/></linearGradient>
         <radialGradient id="sun" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff3df"/><stop offset="1" stop-color="#ffcf9e" stop-opacity="0"/></radialGradient>
       </defs>
       <rect width="800" height="900" fill="url(#sky)"/>
       <circle cx="540" cy="470" r="200" fill="url(#sun)"/><circle cx="540" cy="470" r="64" fill="#fff1dc"/>
-      <path d="M0 560h60v-120h50v-60h40v180h40v-240h70v240h30v-150h60v150h40v-90h50v-160h60v250h40v-120h60v120h40v-200h70v200h40v-80h50V900H0z" fill="#4a3456"/>
-      <path d="M0 680h90v-90h60v90h50v-140h80v140h40v-60h70v60h60v-110h50v110h70v-70h60v70h90v-120h80V900H0z" fill="#2e2238"/>
-      <path d="M0 780C200 750 400 760 800 790V900H0z" fill="#1f1828"/>
+      <path d="M0 560h60v-120h50v-60h40v180h40v-240h70v240h30v-150h60v150h40v-90h50v-160h60v250h40v-120h60v120h40v-200h70v200h40v-80h50V900H0z" fill="#22336a"/>
+      <path d="M0 680h90v-90h60v90h50v-140h80v140h40v-60h70v60h60v-110h50v110h70v-70h60v70h90v-120h80V900H0z" fill="#1a2852"/>
+      <path d="M0 780C200 750 400 760 800 790V900H0z" fill="#16224a"/>
     </svg>
     <div id="shade"></div>
     <div id="time">--:--</div>
     <div id="date">&nbsp;</div>
   </div>
   <div id="right">
-    <div class="brand">PORTA PAULISTA · CHECK-INS VIA AIRBNB</div>
-    <div id="tomorrow" class="card hl"><small>Amanhã</small><div class="n">…</div></div>
-    <div id="today" class="card"><small>Hoje</small><div class="n">…</div></div>
-    <div id="next"><h3>Próximos dias</h3><div id="list"></div></div>
+    <h2>Calendário</h2>
+    <div class="days" id="days"></div>
+    <h3>Lembretes</h3>
+    <div id="rem"></div>
     <div id="foot">Carregando…</div>
   </div>
 </div>
@@ -86,26 +90,24 @@ html,body{margin:0;height:100%;background:#16131c;color:#f4efe8;font-family:-app
   function parse(s){var p=s.split('-');return new Date(+p[0],+p[1]-1,+p[2]);}
   function find(day){for(var i=0;i<data.checkins.length;i++){if(data.checkins[i].data===day)return data.checkins[i].nomes||[];}return [];}
   function count(n){return n===1?'1 check-in':n+' check-ins';}
-  function card(el,label,names){
-    if(!names.length){el.className=el.id==='tomorrow'?'card hl empty':'card empty';el.innerHTML='<small>'+label+'</small><div class="n">Nenhum check-in</div>';return;}
-    el.className=el.id==='tomorrow'?'card hl':'card';
-    el.innerHTML='<small>'+label+'</small><div class="n">'+count(names.length)+'</div><div class="names">'+names.map(esc).join(', ')+'</div>';
+  function dayHtml(label,names,hl){
+    if(!names.length)return '<div class="day empty'+(hl?' hl':'')+'"><small>'+label+'</small><div class="n">Sem check-in</div></div>';
+    return '<div class="day'+(hl?' hl':'')+'"><small>'+label+'</small><div class="n">'+count(names.length)+'</div><div class="names">'+names.map(esc).join(', ')+'</div></div>';
   }
   function render(){
     var now=new Date();
     $('time').textContent=pad(now.getHours())+':'+pad(now.getMinutes());
     $('date').innerHTML='<b>'+DIAS[now.getDay()]+'</b>, '+now.getDate()+' de '+MESES[now.getMonth()];
-    var t=plus(now,1);
-    card($('tomorrow'),'Amanhã · '+CURTO[t.getDay()]+' '+t.getDate()+'/'+(t.getMonth()+1),find(iso(t)));
-    card($('today'),'Hoje',find(iso(now)));
-    var html='',shown=0;
-    for(var i=2;i<=9&&shown<6;i++){
-      var d=plus(now,i),names=find(iso(d));
-      if(!names.length)continue;
-      html+='<div class="row"><div class="d">'+CURTO[d.getDay()]+' '+d.getDate()+'/'+(d.getMonth()+1)+'</div><div class="c"><b>'+count(names.length)+'</b> · '+names.map(esc).join(', ')+'</div></div>';
-      shown++;
+    var html='';
+    for(var i=0;i<3;i++){
+      var d=plus(now,i);
+      var label=i===0?'Hoje':i===1?'Amanhã':CURTO[d.getDay()]+' '+d.getDate()+'/'+(d.getMonth()+1);
+      html+=dayHtml(label,find(iso(d)),i===1);
     }
-    $('list').innerHTML=html||'<div class="row"><div class="c" style="color:#8d849a">Nada nos próximos dias.</div></div>';
+    $('days').innerHTML=html;
+    var rem=(data.lembretes||[]).slice(0,6),rh='';
+    rem.forEach(function(r){rh+='<div class="row"><span class="dot"></span><span class="c">'+esc(r.texto||'')+'</span>'+(r.quando?'<span class="w">'+esc(r.quando)+'</span>':'')+'</div>';});
+    $('rem').innerHTML=rh||'<div class="row"><span class="c muted">Nenhum lembrete em aberto.</span></div>';
     var h=now.getHours();$('dim').className=(h>=23||h<6)?'on':'';
   }
   function foot(){

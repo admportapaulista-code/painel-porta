@@ -1,14 +1,62 @@
 {
   "atualizado": "2026-11-30T18:15:00-03:00",
   "checkins": [
-    {"data": "2026-11-30", "nomes": ["Alina", "Vitória", "Fernando"]},
-    {"data": "2026-12-01", "nomes": ["Luiz", "Wanderlei", "Rafael"]},
-    {"data": "2026-12-02", "nomes": ["Victor", "Milena", "Lohrayne"]},
-    {"data": "2026-12-03", "nomes": ["Mara"]},
-    {"data": "2026-12-04", "nomes": ["Fernanda"]},
-    {"data": "2026-12-05", "nomes": ["Luiz Fabiano"]},
-    {"data": "2026-12-06", "nomes": ["Pablo"]},
-    {"data": "2026-12-08", "nomes": ["Ana", "Isa"]}
+    {
+      "data": "2026-11-30",
+      "nomes": [
+        "Alina",
+        "Vitória",
+        "Fernando"
+      ]
+    },
+    {
+      "data": "2026-12-01",
+      "nomes": [
+        "Luiz",
+        "Wanderlei",
+        "Rafael"
+      ]
+    },
+    {
+      "data": "2026-12-02",
+      "nomes": [
+        "Victor",
+        "Milena",
+        "Lohrayne"
+      ]
+    },
+    {
+      "data": "2026-12-03",
+      "nomes": [
+        "Mara"
+      ]
+    },
+    {
+      "data": "2026-12-04",
+      "nomes": [
+        "Fernanda"
+      ]
+    },
+    {
+      "data": "2026-12-05",
+      "nomes": [
+        "Luiz Fabiano"
+      ]
+    },
+    {
+      "data": "2026-12-06",
+      "nomes": [
+        "Pablo"
+      ]
+    },
+    {
+      "data": "2026-12-08",
+      "nomes": [
+        "Ana",
+        "Isa"
+      ]
+    }
   ],
-  "fotos": []
+  "fotos": [],
+  "lembretes": []
 }
