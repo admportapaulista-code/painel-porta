@@ -39,8 +39,8 @@ h3{font-size:22px;font-weight:700;margin:0 0 6px}
 .row .w{color:#b9c3e0;font-size:15px;margin-left:10px;white-space:nowrap}
 .muted{color:#8f9bc4}
 #foot{font-size:13px;color:#8f9bc4;padding-top:8px}
-#dim{position:fixed;top:0;left:0;right:0;bottom:0;background:#000;opacity:0;pointer-events:none;-webkit-transition:opacity 3s;transition:opacity 3s}
-#dim.on{opacity:.6}
+#dim{position:fixed;z-index:9;top:0;left:0;right:0;bottom:0;background:#000;opacity:0;pointer-events:none;-webkit-transition:opacity 3s;transition:opacity 3s}
+#dim.on{opacity:1}
 @media (orientation:portrait){
  #app{-webkit-flex-direction:column;flex-direction:column}
  #left{-webkit-flex:0 0 36%;flex:0 0 36%}
@@ -82,6 +82,9 @@ h3{font-size:22px;font-weight:700;margin:0 0 6px}
   var CURTO=['dom','seg','ter','qua','qui','sex','sáb'];
   var MESES=['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
   var data={checkins:[],fotos:[]};
+  var awake=false,awakeT=null;
+  document.addEventListener('touchstart',wake,false);document.addEventListener('click',wake,false);
+  function wake(){awake=true;clearTimeout(awakeT);awakeT=setTimeout(function(){awake=false;render();},120000);render();}
   function $(id){return document.getElementById(id);}
   function pad(n){return (n<10?'0':'')+n;}
   function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
@@ -108,7 +111,7 @@ h3{font-size:22px;font-weight:700;margin:0 0 6px}
     var rem=(data.lembretes||[]).slice(0,6),rh='';
     rem.forEach(function(r){rh+='<div class="row"><span class="dot"></span><span class="c">'+esc(r.texto||'')+'</span>'+(r.quando?'<span class="w">'+esc(r.quando)+'</span>':'')+'</div>';});
     $('rem').innerHTML=rh||'<div class="row"><span class="c muted">Nenhum lembrete em aberto.</span></div>';
-    var h=now.getHours();$('dim').className=(h>=23||h<6)?'on':'';
+    var h=now.getHours();$('dim').className=((h>=20||h<8)&&!awake)?'on':'';
   }
   function foot(){
     if(!data.atualizado){$('foot').textContent='';return;}
