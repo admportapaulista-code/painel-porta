@@ -1,0 +1,9 @@
+{
+  "aviso_dias_antes": 5,
+  "fixos": [
+    {"texto": "Pagar internet", "dia": 10},
+    {"texto": "Pagar condomínio", "dia": 10},
+    {"texto": "Pagar IPTU", "dia": 14},
+    {"texto": "Pagar telefone", "dia": 25}
+  ]
+}
