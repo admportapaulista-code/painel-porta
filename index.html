@@ -115,7 +115,7 @@ h3{font-size:19px;font-weight:700;margin:0 0 4px}
       html+=dayHtml(label,find(iso(d)),i===1);
     }
     $('days').innerHTML=html;
-    var melh=(mel.melhorias||[]).map(function(m){return {texto:m.texto,quando:m.onde?('Melhoria · '+m.onde):'Melhoria',mel:true};});
+    var melh=(mel.melhorias||[]).map(function(m){var t=m.tipo||'Melhoria';return {texto:m.texto,quando:m.onde?(t+' · '+m.onde):t,mel:true};});
     var rem=dueFixos(now).concat(data.lembretes||[]).concat(melh).slice(0,8),rh='';
     rem.forEach(function(r){rh+='<div class="row"><span class="dot'+(r.mel?' mel':'')+'"></span><span class="c">'+esc(r.texto||'')+(r.quando?'<span class="w">'+esc(r.quando)+'</span>':'')+'</span></div>';});
     $('rem').innerHTML=rh||'<div class="row"><span class="c muted">Nenhum lembrete em aberto.</span></div>';
