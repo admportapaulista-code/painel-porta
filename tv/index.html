@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<base href="../">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Porta Paulista">
+<title>Painel Porta Paulista</title>
+<style>
+/* Feito para o Safari do iPad mini 4 (iOS 15): sem recursos novos de CSS/JS.
+   Cores da Porta Paulista: azul-marinho da marca, coral do "Paulista", branco. */
+html,body{margin:0;height:100%;background:#16224a;color:#ffffff;font-family:-apple-system,"Helvetica Neue",Arial,sans-serif;overflow:hidden;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+*{box-sizing:border-box}
+#app{display:-webkit-flex;display:flex;height:100vh}
+#left{position:relative;-webkit-flex:0 0 44%;flex:0 0 44%;overflow:hidden;background:#1d2b57}
+#left .bg{position:absolute;top:0;left:0;width:100%;height:100%;background-size:cover;background-position:center;opacity:0;-webkit-transition:opacity 2s;transition:opacity 2s}
+#left .bg.on{opacity:1}
+#scene{position:absolute;top:0;left:0;width:100%;height:100%}
+#shade{position:absolute;left:0;right:0;bottom:0;height:60%;background:-webkit-linear-gradient(top,rgba(22,34,74,0),rgba(22,34,74,.9));background:linear-gradient(to bottom,rgba(22,34,74,0),rgba(22,34,74,.9))}
+#time{position:absolute;left:36px;bottom:92px;font-size:120px;font-weight:200;letter-spacing:-4px;line-height:1}
+#date{position:absolute;left:40px;bottom:50px;font-size:24px;color:#dfe5f5;text-transform:lowercase}
+#date b{font-weight:600;color:#fff}
+#right{-webkit-flex:1;flex:1;display:-webkit-flex;display:flex;-webkit-flex-direction:column;flex-direction:column;padding:40px 30px 16px}
+h2{font-size:30px;font-weight:700;margin:0 0 16px;color:#fff}
+h2 span{color:#e8585a}
+.days{display:-webkit-flex;display:flex;margin:0 -6px 26px}
+.day{-webkit-flex:1;flex:1;margin:0 6px;border-radius:18px;padding:14px 16px;background:#22336a;min-height:165px}
+.day.hl{background:#e8585a}
+.day small{display:block;font-size:14px;font-weight:600;opacity:.85;margin-bottom:4px;text-transform:uppercase;letter-spacing:.4px}
+.day .n{font-size:30px;font-weight:700;line-height:1.05}
+.day .names{font-size:17px;margin-top:6px;line-height:1.35}
+.day .bill{margin-top:8px;font-size:14px;font-weight:700;border-top:1px solid rgba(255,255,255,.25);padding-top:6px}.day.empty .n{font-size:20px;font-weight:600;opacity:.8}
+h3{font-size:19px;font-weight:700;margin:0 0 4px}
+.bottom{-webkit-flex:1;flex:1;display:-webkit-flex;display:flex;margin:0 -10px;overflow:hidden}
+.col{-webkit-flex:1;flex:1;padding:0 10px;overflow:hidden;min-width:0}
+.bk{font-weight:800;text-decoration:underline;color:#ff8f91}.day.hl .bk{color:#16224a}
+.dot.mel{background:transparent;border:2px solid #b9c3e0;width:10px;height:10px}.dot.cancel{background:#e8585a}.dot.nova{background:#7fd1a8}.dot.alt{background:#f2b544}.dot.pedido{background:#8fb4ff}
+
+.row{display:-webkit-flex;display:flex;-webkit-align-items:baseline;align-items:baseline;padding:8px 0;border-bottom:1px solid #2c3d77;font-size:16px;line-height:1.3}
+.row .dot{width:10px;height:10px;border-radius:5px;background:#e8585a;margin-right:12px;-webkit-flex:none;flex:none;position:relative;top:-2px}
+.row .c{-webkit-flex:1;flex:1}
+.row .w{display:block;color:#b9c3e0;font-size:13px;margin-top:2px}
+.muted{color:#8f9bc4}
+.bills{display:-webkit-flex;display:flex;-webkit-flex-wrap:wrap;flex-wrap:wrap;margin-top:10px;padding:8px 10px;border-radius:12px;background:#22336a;font-size:14px}
+.bills b{margin-right:8px;color:#b9c3e0;font-weight:600}
+.bill-i{margin-right:14px;white-space:nowrap}
+.bill-i.soon{color:#ff8f91;font-weight:700}
+#foot{font-size:13px;color:#8f9bc4;padding-top:8px}
+#dim{position:fixed;z-index:9;top:0;left:0;right:0;bottom:0;background:#000;opacity:0;pointer-events:none;-webkit-transition:opacity 3s;transition:opacity 3s}
+#dim.on{opacity:1}
+@media (orientation:portrait){
+ #app{-webkit-flex-direction:column;flex-direction:column}
+ #left{-webkit-flex:0 0 36%;flex:0 0 36%}
+ #time{font-size:96px;bottom:70px}
+ #date{bottom:32px}
+}
+</style>
+</head>
+<body>
+<div id="app">
+  <div id="left">
+    <svg id="scene" viewBox="0 0 800 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <defs>
+        <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#16224a"/><stop offset=".55" stop-color="#3a4f8f"/><stop offset="1" stop-color="#e8585a"/></linearGradient>
+        <radialGradient id="sun" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff3df"/><stop offset="1" stop-color="#ffcf9e" stop-opacity="0"/></radialGradient>
+      </defs>
+      <rect width="800" height="900" fill="url(#sky)"/>
+      <circle cx="540" cy="470" r="200" fill="url(#sun)"/><circle cx="540" cy="470" r="64" fill="#fff1dc"/>
+      <path d="M0 560h60v-120h50v-60h40v180h40v-240h70v240h30v-150h60v150h40v-90h50v-160h60v250h40v-120h60v120h40v-200h70v200h40v-80h50V900H0z" fill="#22336a"/>
+      <path d="M0 680h90v-90h60v90h50v-140h80v140h40v-60h70v60h60v-110h50v110h70v-70h60v70h90v-120h80V900H0z" fill="#1a2852"/>
+      <path d="M0 780C200 750 400 760 800 790V900H0z" fill="#16224a"/>
+    </svg>
+    <div id="shade"></div>
+    <div id="time">--:--</div>
+    <div id="date">&nbsp;</div>
+  </div>
+  <div id="right">
+    <h2>Calendário</h2>
+    <div class="days" id="days"></div>
+    <div class="bottom">
+      <div class="col"><h3>Lembretes</h3><div id="rem"></div></div>
+      <div class="col"><h3>Atualizações</h3><div id="upd"></div></div>
+    </div>
+    <div class="bills" id="bills"></div>
+    <div id="foot">Carregando…</div>
+  </div>
+</div>
+<div id="dim"></div>
+<script>
+(function(){
+  var IS_TV=location.hash==='#tv'||/\/tv\/?$/.test(location.pathname);
+  var DIAS=['domingo','segunda-feira','terça-feira','quarta-feira','quinta-feira','sexta-feira','sábado'];
+  var CURTO=['dom','seg','ter','qua','qui','sex','sáb'];
+  var MESES=['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
+  var data={checkins:[],fotos:[]};
+  var awake=false,awakeT=null;
+  document.addEventListener('touchstart',wake,false);document.addEventListener('click',wake,false);
+  var wokeAt=0;function wake(){if(!awake)wokeAt=Date.now();awake=true;clearTimeout(awakeT);awakeT=setTimeout(function(){awake=false;render();},300000);render();}
+  function $(id){return document.getElementById(id);}
+  function pad(n){return (n<10?'0':'')+n;}
+  function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+  function iso(d){return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());}
+  function plus(d,n){var x=new Date(d.getTime());x.setDate(x.getDate()+n);return x;}
+  function parse(s){var p=s.split('-');return new Date(+p[0],+p[1]-1,+p[2]);}
+  function find(day){for(var i=0;i<data.checkins.length;i++){if(data.checkins[i].data===day)return data.checkins[i].nomes||[];}return [];}
+  function count(n){return n===1?'1 check-in':n+' check-ins';}
+  function billsOn(d){var o=[];(fixos.fixos||[]).forEach(function(f){if(+f.dia===d.getDate())o.push(String(f.texto).replace(/^Pagar\s+/i,''));});return o;}
+  function dayHtml(label,names,hl,d){
+    var b=billsOn(d),bh=b.length?'<div class="bill">Pagar: '+b.map(esc).join(', ')+'</div>':'';
+    if(!names.length)return '<div class="day empty'+(hl?' hl':'')+'"><small>'+label+'</small><div class="n">Sem check-in</div>'+bh+'</div>';
+    return '<div class="day'+(hl?' hl':'')+'"><small>'+label+'</small><div class="n">'+count(names.length)+'</div><div class="names">'+names.map(nm).join(', ')+'</div>'+bh+'</div>';
+  }
+  function nm(n){if(typeof n==='string')return esc(n);if(n.via==='Booking')return '<span class="bk">(B) '+esc(n.nome||'')+'</span>';return esc(n.nome||'');}
+  function render(){
+    var now=new Date();
+    $('time').textContent=pad(now.getHours())+':'+pad(now.getMinutes());
+    $('date').innerHTML='<b>'+DIAS[now.getDay()]+'</b>, '+now.getDate()+' de '+MESES[now.getMonth()];
+    var html='';
+    for(var i=0;i<3;i++){
+      var d=plus(now,i);
+      var label=i===0?'Hoje':i===1?'Amanhã':CURTO[d.getDay()]+' '+d.getDate()+'/'+(d.getMonth()+1);
+      html+=dayHtml(label,find(iso(d)),i===1,d);
+    }
+    $('days').innerHTML=html;
+    var melh=(mel.melhorias||[]).map(function(m){var t=m.tipo||'Melhoria';return {texto:m.texto,quando:m.onde?(t+' · '+m.onde):t,mel:true};});
+    var rem=(data.lembretes||[]).concat(melh).slice(0,10),rh='';
+    rem.forEach(function(r){rh+='<div class="row"><span class="dot'+(r.mel?' mel':'')+'"></span><span class="c">'+esc(r.texto||'')+(r.quando?'<span class="w">'+esc(r.quando)+'</span>':'')+'</span></div>';});
+    var bl=dueFixos(now),bh='<b>Contas</b>';
+    bl.forEach(function(f){var name=String(f.texto).replace(/^Pagar\s+/i,'');name=name.charAt(0).toUpperCase()+name.slice(1);var when=f.diff===0?'hoje':f.diff===1?'amanhã':'dia '+(f.quando.match(/dia (\d+)/)||['',''])[1];bh+='<span class="bill-i'+(f.diff<=3?' soon':'')+'">'+esc(name)+' · '+esc(when)+'</span>';});
+    $('bills').innerHTML=bh;
+    $('rem').innerHTML=rh||'<div class="row"><span class="c muted">Nenhum lembrete em aberto.</span></div>';
+    var nowMs=now.getTime(),todayIso=iso(now);
+    var up=(data.atualizacoes||[]).filter(function(u){
+      if(u.data&&u.data<todayIso)return false;
+      if(u.em){var t=new Date(u.em).getTime();if(!isNaN(t)&&nowMs-t>24*3600000)return false;}
+      return true;
+    }).map(function(u){
+      if(u.em){var t=new Date(u.em);if(!isNaN(t.getTime())){var di=iso(t),lab=di===todayIso?'hoje':di===iso(plus(now,-1))?'ontem':t.getDate()+'/'+(t.getMonth()+1);u.quando=lab+' '+pad(t.getHours())+':'+pad(t.getMinutes());}}
+      return u;
+    }).slice(0,6),uh='';
+    var cls={cancelamento:'cancel',nova:'nova','nova reserva':'nova',alteracao:'alt','alteração':'alt',pedido:'pedido'};
+    up.forEach(function(u){var t=String(u.tipo||'').toLowerCase();uh+='<div class="row"><span class="dot '+(cls[t]||'')+'"></span><span class="c">'+esc(u.texto||'')+((u.quando||u.via)?'<span class="w">'+esc([u.via,u.quando].filter(Boolean).join(' · '))+'</span>':'')+'</span></div>';});
+    $('upd').innerHTML=uh||'<div class="row"><span class="c muted">Nada novo desde a última conferência.</span></div>';
+    var h=now.getHours();$('dim').className=((h>=20||h<8)&&!awake&&!IS_TV)?'on':'';
+  }
+  function foot(){
+    if(!data.atualizado){$('foot').textContent='';return;}
+    var d=new Date(data.atualizado);
+    if(isNaN(d.getTime())){$('foot').textContent='';return;}
+    $('foot').textContent='Conferido em '+d.getDate()+'/'+(d.getMonth()+1)+' às '+pad(d.getHours())+':'+pad(d.getMinutes());
+  }
+  var bgs=[],cur=-1;
+  function photos(){
+    var left=$('left');
+    for(var i=0;i<bgs.length;i++)left.removeChild(bgs[i]);
+    bgs=[];
+    (data.fotos||[]).forEach(function(src){var el=document.createElement('div');el.className='bg';el.style.backgroundImage='url("'+String(src).replace(/"/g,'')+'")';left.insertBefore(el,$('shade'));bgs.push(el);});
+    $('scene').style.display=bgs.length?'none':'';
+    cur=-1;nextPhoto();
+  }
+  function nextPhoto(){if(!bgs.length)return;if(cur>-1)bgs[cur].className='bg';cur=(cur+1)%bgs.length;bgs[cur].className='bg on';}
+  var fixos={fixos:[],aviso_dias_antes:5};
+  function loadFixos(){var x=new XMLHttpRequest();x.open('GET','fixos.json?t='+Date.now(),true);x.onreadystatechange=function(){if(x.readyState!==4)return;if(x.status===200){try{fixos=JSON.parse(x.responseText);}catch(e){}}render();};x.send();}
+  function dueFixos(now){
+    var out=[],lim=fixos.aviso_dias_antes||5,today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+    (fixos.fixos||[]).forEach(function(f){
+      var d=+f.dia;if(!d)return;
+      var due=new Date(today.getFullYear(),today.getMonth(),d);
+      if(due<today)due=new Date(today.getFullYear(),today.getMonth()+1,d);
+      var diff=Math.round((due-today)/86400000);
+      if(diff<=lim)out.push({texto:f.texto,quando:diff===0?'hoje · dia '+d:diff===1?'amanhã · dia '+d:'dia '+d+' · em '+diff+' dias',diff:diff});
+    });
+    out.sort(function(a,b){return a.diff-b.diff;});return out;
+  }
+  var mel={melhorias:[]};
+  function loadMel(){var x=new XMLHttpRequest();x.open('GET','melhorias.json?t='+Date.now(),true);x.onreadystatechange=function(){if(x.readyState!==4)return;if(x.status===200){try{mel=JSON.parse(x.responseText);}catch(e){}}render();};x.send();}
+  function load(){
+    var x=new XMLHttpRequest();
+    x.open('GET','data.json?t='+Date.now(),true);
+    x.onreadystatechange=function(){
+      if(x.readyState!==4)return;
+      if(x.status===200){try{var nd=JSON.parse(x.responseText);var fotosMudou=JSON.stringify(nd.fotos||[])!==JSON.stringify(data.fotos||[]);data=nd;if(fotosMudou)photos();}catch(e){}}
+      render();foot();
+    };
+    x.send();
+  }
+  $('left').addEventListener('click',function(){var h=new Date().getHours();if((h>=20||h<8)&&Date.now()-wokeAt<1500){load();return;}$('foot').textContent='Atualizando…';setTimeout(function(){location.reload();},300);},false);
+  document.addEventListener('visibilitychange',function(){if(!document.hidden)load();},false);
+  if(IS_TV){var v=document.createElement('video');v.src='keepawake.mp4';v.muted=true;v.loop=true;v.setAttribute('playsinline','');v.setAttribute('muted','');v.style.cssText='position:fixed;right:0;bottom:0;width:2px;height:2px;opacity:.01;pointer-events:none';document.body.appendChild(v);var p=v.play();if(p&&p.catch)p.catch(function(){});document.addEventListener('click',function(){v.play();},false);}
+  var VERSAO='2026120101';
+  function checkVersion(){var x=new XMLHttpRequest();x.open('GET','versao.txt?t='+Date.now(),true);x.onreadystatechange=function(){if(x.readyState!==4||x.status!==200)return;var v=String(x.responseText).replace(/\s+/g,'');if(v&&v!==VERSAO){location.replace(location.pathname+'?v='+v+location.hash);}};x.send();}
+  setInterval(checkVersion,5*60000);setTimeout(checkVersion,20000);
+  render();load();loadFixos();loadMel();setInterval(function(){loadFixos();loadMel();},600000);
+  setInterval(render,15000);
+  setInterval(load,5*60000);
+  setInterval(nextPhoto,30000);
+  setTimeout(function(){location.reload();},6*3600000);
+})();
+</script>
+</body>
+</html>
