@@ -125,7 +125,7 @@ h3{font-size:19px;font-weight:700;margin:0 0 4px}
     var cls={cancelamento:'cancel',nova:'nova','nova reserva':'nova',alteracao:'alt','alteração':'alt',pedido:'pedido'};
     up.forEach(function(u){var t=String(u.tipo||'').toLowerCase();uh+='<div class="row"><span class="dot '+(cls[t]||'')+'"></span><span class="c">'+esc(u.texto||'')+((u.quando||u.via)?'<span class="w">'+esc([u.via,u.quando].filter(Boolean).join(' · '))+'</span>':'')+'</span></div>';});
     $('upd').innerHTML=uh||'<div class="row"><span class="c muted">Nada novo desde a última conferência.</span></div>';
-    var h=now.getHours();$('dim').className=((h>=20||h<8)&&!awake)?'on':'';
+    var h=now.getHours();$('dim').className=((h>=20||h<8)&&!awake&&location.hash!=='#tv')?'on':'';
   }
   function foot(){
     if(!data.atualizado){$('foot').textContent='';return;}
