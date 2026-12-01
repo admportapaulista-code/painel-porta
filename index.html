@@ -139,7 +139,7 @@ h3{font-size:19px;font-weight:700;margin:0 0 4px}
     if(!data.atualizado){$('foot').textContent='';return;}
     var d=new Date(data.atualizado);
     if(isNaN(d.getTime())){$('foot').textContent='';return;}
-    $('foot').textContent='Atualizado em '+d.getDate()+'/'+(d.getMonth()+1)+' às '+pad(d.getHours())+':'+pad(d.getMinutes());
+    $('foot').textContent='Conferido em '+d.getDate()+'/'+(d.getMonth()+1)+' às '+pad(d.getHours())+':'+pad(d.getMinutes());
   }
   var bgs=[],cur=-1;
   function photos(){
