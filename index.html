@@ -42,6 +42,10 @@ h3{font-size:19px;font-weight:700;margin:0 0 4px}
 .row .c{-webkit-flex:1;flex:1}
 .row .w{display:block;color:#b9c3e0;font-size:13px;margin-top:2px}
 .muted{color:#8f9bc4}
+.bills{display:-webkit-flex;display:flex;-webkit-flex-wrap:wrap;flex-wrap:wrap;margin-top:10px;padding:8px 10px;border-radius:12px;background:#22336a;font-size:14px}
+.bills b{margin-right:8px;color:#b9c3e0;font-weight:600}
+.bill-i{margin-right:14px;white-space:nowrap}
+.bill-i.soon{color:#ff8f91;font-weight:700}
 #foot{font-size:13px;color:#8f9bc4;padding-top:8px}
 #dim{position:fixed;z-index:9;top:0;left:0;right:0;bottom:0;background:#000;opacity:0;pointer-events:none;-webkit-transition:opacity 3s;transition:opacity 3s}
 #dim.on{opacity:1}
@@ -78,6 +82,7 @@ h3{font-size:19px;font-weight:700;margin:0 0 4px}
       <div class="col"><h3>Lembretes</h3><div id="rem"></div></div>
       <div class="col"><h3>Atualizações</h3><div id="upd"></div></div>
     </div>
+    <div class="bills" id="bills"></div>
     <div id="foot">Carregando…</div>
   </div>
 </div>
@@ -118,8 +123,11 @@ h3{font-size:19px;font-weight:700;margin:0 0 4px}
     }
     $('days').innerHTML=html;
     var melh=(mel.melhorias||[]).map(function(m){var t=m.tipo||'Melhoria';return {texto:m.texto,quando:m.onde?(t+' · '+m.onde):t,mel:true};});
-    var rem=dueFixos(now).concat(data.lembretes||[]).concat(melh).slice(0,8),rh='';
+    var rem=(data.lembretes||[]).concat(melh).slice(0,10),rh='';
     rem.forEach(function(r){rh+='<div class="row"><span class="dot'+(r.mel?' mel':'')+'"></span><span class="c">'+esc(r.texto||'')+(r.quando?'<span class="w">'+esc(r.quando)+'</span>':'')+'</span></div>';});
+    var bl=dueFixos(now),bh='<b>Contas</b>';
+    bl.forEach(function(f){var name=String(f.texto).replace(/^Pagar\s+/i,'');name=name.charAt(0).toUpperCase()+name.slice(1);var when=f.diff===0?'hoje':f.diff===1?'amanhã':'dia '+(f.quando.match(/dia (\d+)/)||['',''])[1];bh+='<span class="bill-i'+(f.diff<=3?' soon':'')+'">'+esc(name)+' · '+esc(when)+'</span>';});
+    $('bills').innerHTML=bh;
     $('rem').innerHTML=rh||'<div class="row"><span class="c muted">Nenhum lembrete em aberto.</span></div>';
     var up=(data.atualizacoes||[]).slice(0,6),uh='';
     var cls={cancelamento:'cancel',nova:'nova','nova reserva':'nova',alteracao:'alt','alteração':'alt',pedido:'pedido'};
