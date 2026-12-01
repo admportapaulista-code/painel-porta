@@ -187,6 +187,9 @@ h3{font-size:19px;font-weight:700;margin:0 0 4px}
   $('left').addEventListener('click',function(){var h=new Date().getHours();if((h>=20||h<8)&&Date.now()-wokeAt<1500){load();return;}$('foot').textContent='Atualizando…';setTimeout(function(){location.reload();},300);},false);
   document.addEventListener('visibilitychange',function(){if(!document.hidden)load();},false);
   if(location.hash==='#tv'){var v=document.createElement('video');v.src='keepawake.mp4';v.muted=true;v.loop=true;v.setAttribute('playsinline','');v.setAttribute('muted','');v.style.cssText='position:fixed;right:0;bottom:0;width:2px;height:2px;opacity:.01;pointer-events:none';document.body.appendChild(v);var p=v.play();if(p&&p.catch)p.catch(function(){});document.addEventListener('click',function(){v.play();},false);}
+  var VERSAO='2026120101';
+  function checkVersion(){var x=new XMLHttpRequest();x.open('GET','versao.txt?t='+Date.now(),true);x.onreadystatechange=function(){if(x.readyState!==4||x.status!==200)return;var v=String(x.responseText).replace(/\s+/g,'');if(v&&v!==VERSAO){location.replace(location.pathname+'?v='+v+location.hash);}};x.send();}
+  setInterval(checkVersion,5*60000);setTimeout(checkVersion,20000);
   render();load();loadFixos();loadMel();setInterval(function(){loadFixos();loadMel();},600000);
   setInterval(render,15000);
   setInterval(load,5*60000);
