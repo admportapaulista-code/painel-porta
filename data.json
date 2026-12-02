@@ -149,6 +149,15 @@
       ]
     },
     {
+      "data": "2027-02-23",
+      "nomes": [
+        {
+          "nome": "Hóspede",
+          "via": "Booking"
+        }
+      ]
+    },
+    {
       "data": "2027-03-11",
       "nomes": [
         {
@@ -181,5 +190,13 @@
   ],
   "fotos": [],
   "lembretes": [],
-  "atualizacoes": []
+  "atualizacoes": [
+    {
+      "tipo": "nova",
+      "via": "Booking",
+      "texto": "Nova reserva Booking: chegada 23/2/2027 (nome não veio no e-mail)",
+      "em": "2026-12-02T14:02:00-03:00",
+      "data": "2027-02-23"
+    }
+  ]
 }
