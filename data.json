@@ -1,5 +1,5 @@
 {
-  "atualizado": "2026-12-02T16:10:00-03:00",
+  "atualizado": "2026-12-02T19:45:00-03:00",
   "checkins": [
     {
       "data": "2026-12-01",
@@ -56,6 +56,18 @@
           "via": "Booking",
           "saida": "2026-12-10"
         }
+      ]
+    },
+    {
+      "data": "2026-12-10",
+      "nomes": [
+        "Rafael"
+      ]
+    },
+    {
+      "data": "2026-12-11",
+      "nomes": [
+        "Gabriel"
       ]
     },
     {
@@ -152,8 +164,9 @@
       "data": "2027-02-23",
       "nomes": [
         {
-          "nome": "Hóspede",
-          "via": "Booking"
+          "nome": "Ignacio",
+          "via": "Booking",
+          "saida": "2027-02-26"
         }
       ]
     },
@@ -194,7 +207,7 @@
     {
       "tipo": "nova",
       "via": "Booking",
-      "texto": "Nova reserva Booking: chegada 23/2/2027 (nome não veio no e-mail)",
+      "texto": "Nova reserva Booking: Ignacio (ter 23/2/2027)",
       "em": "2026-12-02T14:02:00-03:00",
       "data": "2027-02-23"
     }
