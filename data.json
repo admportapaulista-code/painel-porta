@@ -1,5 +1,5 @@
 {
-  "atualizado": "2026-12-04T19:41:45-03:00",
+  "atualizado": "2026-12-04T21:44:19-03:00",
   "checkins": [
     {
       "data": "2026-12-03",
@@ -204,13 +204,5 @@
   ],
   "fotos": [],
   "lembretes": [],
-  "atualizacoes": [
-    {
-      "tipo": "cancelamento",
-      "via": "Airbnb",
-      "texto": "Cancelamento: Natasha (dom 3/1)",
-      "em": "2026-12-03T21:17:26-03:00",
-      "data": "2027-01-03"
-    }
-  ]
+  "atualizacoes": []
 }
