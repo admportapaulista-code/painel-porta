@@ -1,5 +1,5 @@
 {
-  "atualizado": "2026-12-06T07:42:25-03:00",
+  "atualizado": "2026-12-06T19:45:00-03:00",
   "checkins": [
     {
       "data": "2026-12-05",
@@ -19,7 +19,8 @@
       "data": "2026-12-07",
       "nomes": [
         "David",
-        "Carolina"
+        "Carolina",
+        "Jessica"
       ]
     },
     {
@@ -51,6 +52,12 @@
       "nomes": [
         "Gabriel",
         "Maycon"
+      ]
+    },
+    {
+      "data": "2026-12-18",
+      "nomes": [
+        "Gabriela"
       ]
     },
     {
