@@ -1,5 +1,5 @@
 {
-  "atualizado": "2026-12-09T07:44:00-03:00",
+  "atualizado": "2026-12-09T14:17:00-03:00",
   "checkins": [
     {
       "data": "2026-12-08",
@@ -16,7 +16,8 @@
     {
       "data": "2026-12-09",
       "nomes": [
-        "Ricardo"
+        "Ricardo",
+        "Poliana"
       ]
     },
     {
@@ -30,7 +31,34 @@
       "nomes": [
         "Gabriel",
         "Maycon",
+        "Israel",
         "Bianca"
+      ]
+    },
+    {
+      "data": "2026-12-12",
+      "nomes": [
+        "Gustavo",
+        "Hercules"
+      ]
+    },
+    {
+      "data": "2026-12-13",
+      "nomes": [
+        "Suelem"
+      ]
+    },
+    {
+      "data": "2026-12-14",
+      "nomes": [
+        "Maria Clara",
+        "Alexandre"
+      ]
+    },
+    {
+      "data": "2026-12-15",
+      "nomes": [
+        "Mateus"
       ]
     },
     {
@@ -42,7 +70,7 @@
     {
       "data": "2026-12-18",
       "nomes": [
-        "Gabriela"
+        "Caroline"
       ]
     },
     {
