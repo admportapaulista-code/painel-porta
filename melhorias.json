@@ -1,37 +1,8 @@
 {
   "melhorias": [
-    {
-      "texto": "Retaliação comentário",
-      "onde": "806",
-      "tipo": "Pendência"
-    },
-    {
-      "texto": "Troca de hóspede",
-      "onde": "1209",
-      "tipo": "Pendência"
-    },
-    {
-      "texto": "Papel higiênico e sabonetes",
-      "onde": "1104",
-      "tipo": "Reposição"
-    },
-    {
-      "texto": "Etiquetas sofás"
-    },
-    {
-      "texto": "Informativos toalhas / maquiagem"
-    },
-    {
-      "texto": "Secadores novos",
-      "onde": "1104 e 806"
-    },
-    {
-      "texto": "Tintas azul e verde",
-      "onde": "2610"
-    },
-    {
-      "texto": "Travas armário (lavanderia)",
-      "onde": "2610"
-    }
+    {"texto": "Retaliação comentário", "onde": "806", "tipo": "Pendência"},
+    {"texto": "Troca de hóspede", "onde": "1209", "tipo": "Pendência"},
+    {"texto": "Papel higiênico", "onde": "1104 e 809", "tipo": "Reposição"},
+    {"texto": "Travas armário (lavanderia)", "onde": "2610"}
   ]
 }
