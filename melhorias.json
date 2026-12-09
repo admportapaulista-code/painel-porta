@@ -1,5 +1,6 @@
 {
   "melhorias": [
+    {"texto": "Assembleia Air Brooklin", "onde": "ter 15/12 às 19h", "tipo": "Compromisso"},
     {"texto": "Travas armário (lavanderia)", "onde": "2610"},
     {"texto": "Pintar paredes", "onde": "2610"},
     {"texto": "Secador", "onde": "1104", "tipo": "Reposição"}
