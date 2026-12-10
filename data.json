@@ -1,5 +1,5 @@
 {
-  "atualizado": "2026-12-10T07:42:00-03:00",
+  "atualizado": "2026-12-10T15:41:00-03:00",
   "checkins": [
     {
       "data": "2026-12-09",
@@ -20,7 +20,8 @@
         "Gabriel",
         "Maycon",
         "Israel",
-        "Bianca"
+        "Bianca",
+        "Alessandro"
       ]
     },
     {
@@ -56,9 +57,17 @@
       ]
     },
     {
+      "data": "2026-12-17",
+      "nomes": [
+        "Ana",
+        "Daniele"
+      ]
+    },
+    {
       "data": "2026-12-18",
       "nomes": [
-        "Caroline"
+        "Caroline",
+        "Hugo"
       ]
     },
     {
