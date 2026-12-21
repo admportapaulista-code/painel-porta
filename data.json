@@ -1,5 +1,5 @@
 {
-  "atualizado": "2026-12-20T19:44:00-03:00",
+  "atualizado": "2026-12-20T21:44:33-03:00",
   "checkins": [
     {
       "data": "2026-12-19",
@@ -159,5 +159,13 @@
   ],
   "fotos": [],
   "lembretes": [],
-  "atualizacoes": []
+  "atualizacoes": [
+    {
+      "tipo": "cancelamento",
+      "via": "Airbnb",
+      "texto": "Cancelamento: Leonardo (sáb 26/12)",
+      "em": "2026-12-20T20:12:00-03:00",
+      "data": "2026-12-26"
+    }
+  ]
 }
