@@ -1,5 +1,5 @@
 {
-  "atualizado": "2026-12-22T07:41:00-03:00",
+  "atualizado": "2026-12-22T16:45:00-03:00",
   "checkins": [
     {
       "data": "2026-12-21",
@@ -9,15 +9,28 @@
       ]
     },
     {
+      "data": "2026-12-22",
+      "nomes": [
+        "Joao Victor"
+      ]
+    },
+    {
       "data": "2026-12-23",
       "nomes": [
         "Lucimara"
       ]
     },
     {
+      "data": "2026-12-25",
+      "nomes": [
+        "Cristina"
+      ]
+    },
+    {
       "data": "2026-12-26",
       "nomes": [
         "Marcela",
+        "Davi",
         {
           "nome": "João",
           "via": "Booking",
