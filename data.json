@@ -1,5 +1,5 @@
 {
-  "atualizado": "2026-12-25T19:41:00-03:00",
+  "atualizado": "2026-12-25T21:44:00-03:00",
   "checkins": [
     {
       "data": "2026-12-25",
@@ -162,5 +162,13 @@
   ],
   "fotos": [],
   "lembretes": [],
-  "atualizacoes": []
+  "atualizacoes": [
+    {
+      "tipo": "cancelamento",
+      "via": "Airbnb",
+      "texto": "Cancelamento: Alex (qua 30/12)",
+      "em": "2026-12-25T20:15:17-03:00",
+      "data": "2026-12-30"
+    }
+  ]
 }
