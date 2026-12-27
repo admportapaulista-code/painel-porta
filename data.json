@@ -1,12 +1,6 @@
 {
-  "atualizado": "2026-12-26T21:44:00-03:00",
+  "atualizado": "2026-12-27T00:44:00-03:00",
   "checkins": [
-    {
-      "data": "2026-12-25",
-      "nomes": [
-        "Cristina"
-      ]
-    },
     {
       "data": "2026-12-26",
       "nomes": [
@@ -162,5 +156,13 @@
   ],
   "fotos": [],
   "lembretes": [],
-  "atualizacoes": []
+  "atualizacoes": [
+    {
+      "tipo": "cancelamento",
+      "via": "Airbnb",
+      "texto": "Cancelamento: Lucas (sex 29/1)",
+      "em": "2026-12-27T00:12:36-03:00",
+      "data": "2027-01-29"
+    }
+  ]
 }
